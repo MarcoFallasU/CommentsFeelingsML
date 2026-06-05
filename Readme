@@ -1,0 +1,68 @@
+# Emotion Classifier
+
+Clasificador de sentimientos (positivo / negativo / neutral) entrenado sobre el dataset [GoEmotions](https://huggingface.co/datasets/mrm8488/goemotions).
+
+## Estructura del proyecto
+
+```
+emotion-classifier/
+├── data/               # Dataset (no incluido en el repo)
+├── models/             # Modelos serializados (.pkl) — se generan al entrenar
+├── notebooks/          # Notebooks de exploración
+├── src/
+│   ├── __init__.py
+│   ├── preprocessing.py   Limpieza y lemmatización
+│   ├── features.py        Etiquetado y vectorización
+│   ├── models.py          Pipelines LR y SVM
+│   ├── evaluate.py        Métricas y gráficas
+│   └── predict.py         Inferencia
+├── reports/
+│   ├── figures/           Gráficas generadas
+│   └── metrics_*.json     Métricas por modelo
+├── app.py              Interfaz Streamlit
+├── main.py             Punto de entrada CLI
+└── requirements.txt
+```
+
+## Instalación
+
+```bash
+pip install -r requirements.txt
+```
+
+## Uso
+
+### 1. Entrenar los modelos
+
+```bash
+python main.py --train
+```
+
+Descarga el dataset, entrena Logistic Regression y SVM, guarda los modelos en `models/` y las métricas en `reports/`.
+
+### 2. Evaluar modelos ya entrenados
+
+```bash
+python main.py --evaluate
+```
+
+### 3. Predecir desde la terminal
+
+```bash
+python main.py --predict "This is absolutely wonderful!"
+```
+
+### 4. Interfaz web con Streamlit
+
+```bash
+streamlit run app.py
+```
+
+## Modelos
+
+| Modelo              | Accuracy | F1-Score |
+|---------------------|----------|----------|
+| Logistic Regression | ~0.615   | ~0.615   |
+| SVM (LinearSVC)     | ~0.612   | ~0.612   |
+
+Se seleccionó **Logistic Regression** como modelo definitivo por su mayor F1-Score y por ofrecer probabilidades calibradas nativas.

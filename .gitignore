@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+.env
+models/*.pkl
+data/raw/
+data/processed/
+data/splits/
+reports/figures/
+reports/metrics_*.json
+.DS_Store
