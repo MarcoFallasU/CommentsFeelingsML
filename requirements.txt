@@ -6,3 +6,6 @@ matplotlib
 seaborn
 wordcloud
 streamlit
+torch
+transformers
+sentencepiece
