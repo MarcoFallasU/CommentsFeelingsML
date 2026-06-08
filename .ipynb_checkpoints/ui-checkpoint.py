@@ -236,10 +236,17 @@ def mostrar_ui():
         modelo, gpt2, opt350 = cargar_recursos()
 
     # Input
+    if 'comentario' not in st.session_state:
+        st.session_state.comentario = ''
+    if 'input_key' not in st.session_state:
+        st.session_state.input_key = 0
+
     comentario = st.text_area(
         "Comment",
+        value=st.session_state.comentario,
         placeholder="E.g: This movie was absolutely amazing...",
         height=110,
+        key=f"comentario_{st.session_state.input_key}"  
     )
 
     col1, col2 = st.columns([3, 1])
@@ -249,6 +256,8 @@ def mostrar_ui():
         limpiar = st.button("🗑️ Clear", type="secondary", use_container_width=True)
 
     if limpiar:
+        st.session_state.comentario = ''
+        st.session_state.input_key += 1  # ← fuerza a Streamlit a recrear el widget
         st.rerun()
 
     if analizar and comentario.strip():
